@@ -2616,6 +2616,48 @@ window.fpsCounter ??= {
   lastTime: performance.now()
 }
 
+// FPS測定
+if (!window.fpsData) {
+  window.fpsData = {
+    frames: 0,
+    lastTime: performance.now()
+  }
+}
+
+window.fpsData.frames++
+
+const fpsNow = performance.now()
+
+if (fpsNow - window.fpsData.lastTime >= 1000) {
+  const fps = window.fpsData.frames
+
+  let fpsDisplay = document.getElementById('fpsDisplay')
+
+  if (!fpsDisplay) {
+    fpsDisplay = document.createElement('div')
+    fpsDisplay.id = 'fpsDisplay'
+
+    Object.assign(fpsDisplay.style, {
+      position: 'fixed',
+      top: '10px',
+      left: '10px',
+      zIndex: '99999',
+      color: 'white',
+      background: 'rgba(0,0,0,0.8)',
+      padding: '8px 12px',
+      fontSize: '16px',
+      fontWeight: 'bold',
+      pointerEvents: 'none'
+    })
+
+    document.body.appendChild(fpsDisplay)
+  }
+
+  fpsDisplay.textContent = 'FPS: ' + fps
+
+  window.fpsData.frames = 0
+  window.fpsData.lastTime = fpsNow
+}
 window.fpsCounter.frames++
 
 const now = performance.now()
