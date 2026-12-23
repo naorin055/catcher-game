@@ -2691,7 +2691,7 @@ if (isReplaying) {
   // 次の投球を待っていないときだけボールを動かす
   if (gameStarted && !waitingForNext && !gameOver && !isReplaying) {
     // ボールを進める
-   ballProgress += ballSpeed * delta * 60
+   ballProgress += ballSpeed
 
     const t = Math.min(ballProgress, 1)
 
