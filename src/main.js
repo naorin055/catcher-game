@@ -497,17 +497,16 @@ const originalCameraQuaternion = camera.quaternion.clone()
 const isMobile = window.matchMedia('(pointer: coarse)').matches
 
 const renderer = new THREE.WebGLRenderer({
-  antialias: true,
+  antialias: !isMobile,
   powerPreference: 'high-performance'
 })
 
 renderer.setSize(window.innerWidth, window.innerHeight)
 
 renderer.setPixelRatio(
-  Math.min(
-    window.devicePixelRatio,
-    isMobile ? 1.5 : 2
-  )
+  isMobile
+    ? Math.min(window.devicePixelRatio, 1)
+    : Math.min(window.devicePixelRatio, 2)
 )
 
 renderer.shadowMap.enabled = !isMobile
@@ -2465,7 +2464,7 @@ if (curveAmount !== 0) {
 }
 
 // 実際の投球速度
-ballSpeed = 0.010 + (speed - 120) * 0.00015
+ballSpeed = 0.008 + (speed - 120) * 0.00015
 
 
 speedDisplay.innerHTML =
@@ -2475,7 +2474,6 @@ speedDisplay.innerHTML =
 
   // 投球状態を初期化
   ballProgress = 0
-  window.pitchStartTime = performance.now()
   caught = false
 
   ballProgress = 0
@@ -2605,69 +2603,14 @@ if (window.visualViewport) {
 
 
 
-// フレームレートに左右されない時間計測
+// アニメーション
+function animate() {
+  // フレームレートに左右されない時間計測
 const gameClock = new THREE.Clock()
 
 // アニメーション
 function animate() {
-  const delta = gameClock.getDelta()
-  // FPS確認用
-window.fpsCounter ??= {
-  frames: 0,
-  lastTime: performance.now()
-}
-
-// FPS測定
-if (!window.fpsData) {
-  window.fpsData = {
-    frames: 0,
-    lastTime: performance.now()
-  }
-}
-
-window.fpsData.frames++
-
-const fpsNow = performance.now()
-
-if (fpsNow - window.fpsData.lastTime >= 1000) {
-  const fps = window.fpsData.frames
-
-  let fpsDisplay = document.getElementById('fpsDisplay')
-
-  if (!fpsDisplay) {
-    fpsDisplay = document.createElement('div')
-    fpsDisplay.id = 'fpsDisplay'
-
-    Object.assign(fpsDisplay.style, {
-      position: 'fixed',
-      top: '10px',
-      left: '10px',
-      zIndex: '99999',
-      color: 'white',
-      background: 'rgba(0,0,0,0.8)',
-      padding: '8px 12px',
-      fontSize: '16px',
-      fontWeight: 'bold',
-      pointerEvents: 'none'
-    })
-
-    document.body.appendChild(fpsDisplay)
-  }
-
-  fpsDisplay.textContent = 'FPS: ' + fps
-
-  window.fpsData.frames = 0
-  window.fpsData.lastTime = fpsNow
-}
-window.fpsCounter.frames++
-
-const now = performance.now()
-
-if (now - window.fpsCounter.lastTime >= 1000) {
-  console.log('FPS:', window.fpsCounter.frames)
-  window.fpsCounter.frames = 0
-  window.fpsCounter.lastTime = now
-}
+  const delta = Math.min(gameClock.getDelta(), 0.05)
   requestAnimationFrame(animate)
 
   
@@ -3069,16 +3012,6 @@ if (ballProgress >= 1 && !caught && ball.visible) {
   combo = 0
   maxCombo = 0
   missCount++
-
-  if (ballProgress >= 1 && window.pitchStartTime) {
-  console.log(
-    '投球時間:',
-    ((performance.now() - window.pitchStartTime) / 1000).toFixed(2),
-    '秒'
-  )
-
-  window.pitchStartTime = null
-}
 
   // ミス音
 missSound.currentTime = 0
