@@ -2609,7 +2609,7 @@ const gameClock = new THREE.Clock()
 
 // アニメーション
 function animate() {
-  const delta = Math.min(gameClock.getDelta(), 0.05)
+  const delta = gameClock.getDelta()
   requestAnimationFrame(animate)
 
   
