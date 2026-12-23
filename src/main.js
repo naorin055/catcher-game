@@ -2475,6 +2475,7 @@ speedDisplay.innerHTML =
 
   // 投球状態を初期化
   ballProgress = 0
+  window.pitchStartTime = performance.now()
   caught = false
 
   ballProgress = 0
@@ -3068,6 +3069,16 @@ if (ballProgress >= 1 && !caught && ball.visible) {
   combo = 0
   maxCombo = 0
   missCount++
+
+  if (ballProgress >= 1 && window.pitchStartTime) {
+  console.log(
+    '投球時間:',
+    ((performance.now() - window.pitchStartTime) / 1000).toFixed(2),
+    '秒'
+  )
+
+  window.pitchStartTime = null
+}
 
   // ミス音
 missSound.currentTime = 0
