@@ -2465,7 +2465,7 @@ if (curveAmount !== 0) {
 }
 
 // 実際の投球速度
-ballSpeed = 0.008 + (speed - 120) * 0.00015
+ballSpeed = 0.010 + (speed - 120) * 0.00015
 
 
 speedDisplay.innerHTML =
