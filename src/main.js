@@ -497,16 +497,17 @@ const originalCameraQuaternion = camera.quaternion.clone()
 const isMobile = window.matchMedia('(pointer: coarse)').matches
 
 const renderer = new THREE.WebGLRenderer({
-  antialias: !isMobile,
+  antialias: true,
   powerPreference: 'high-performance'
 })
 
 renderer.setSize(window.innerWidth, window.innerHeight)
 
 renderer.setPixelRatio(
-  isMobile
-    ? Math.min(window.devicePixelRatio, 1)
-    : Math.min(window.devicePixelRatio, 2)
+  Math.min(
+    window.devicePixelRatio,
+    isMobile ? 1.5 : 2
+  )
 )
 
 renderer.shadowMap.enabled = !isMobile
@@ -2603,8 +2604,12 @@ if (window.visualViewport) {
 
 
 
+// フレームレートに左右されない時間計測
+const gameClock = new THREE.Clock()
+
 // アニメーション
 function animate() {
+  const delta = Math.min(gameClock.getDelta(), 0.05)
   requestAnimationFrame(animate)
 
   
@@ -2686,7 +2691,7 @@ if (isReplaying) {
   // 次の投球を待っていないときだけボールを動かす
   if (gameStarted && !waitingForNext && !gameOver && !isReplaying) {
     // ボールを進める
-    ballProgress += ballSpeed
+   ballProgress += ballSpeed * delta * 60
 
     const t = Math.min(ballProgress, 1)
 
