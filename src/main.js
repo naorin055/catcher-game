@@ -494,10 +494,25 @@ camera.updateMatrixWorld(true)
 const originalCameraPosition = camera.position.clone()
 const originalCameraQuaternion = camera.quaternion.clone()
 
-const renderer = new THREE.WebGLRenderer({ antialias: true })
+const isMobile = window.matchMedia('(pointer: coarse)').matches
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: !isMobile,
+  powerPreference: 'high-performance'
+})
+
 renderer.setSize(window.innerWidth, window.innerHeight)
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-renderer.shadowMap.enabled = true
+
+renderer.setPixelRatio(
+  isMobile
+    ? Math.min(window.devicePixelRatio, 1)
+    : Math.min(window.devicePixelRatio, 2)
+)
+
+renderer.shadowMap.enabled = !isMobile
+
+renderer.domElement.style.touchAction = 'none'
+
 document.querySelector('#app').appendChild(renderer.domElement)
 
 // スコア表示
@@ -1210,6 +1225,40 @@ displays.forEach(display => {
 
 // パネルを画面に追加
 document.body.appendChild(hud)
+
+// ================================
+// スマホ版HUD調整
+// ================================
+
+function adjustMobileHUD() {
+  if (window.innerWidth <= 600) {
+    hud.style.top = 'max(8px, env(safe-area-inset-top))'
+    hud.style.width = 'calc(100% - 12px)'
+    hud.style.maxWidth = 'none'
+    hud.style.padding = '10px 6px'
+    hud.style.gap = '6px'
+    hud.style.justifyContent = 'space-between'
+
+    displays.forEach(display => {
+      display.style.fontSize = 'clamp(10px, 2.8vw, 14px)'
+      display.style.letterSpacing = '-0.5px'
+    })
+  } else {
+    hud.style.top = '15px'
+    hud.style.width = 'fit-content'
+    hud.style.maxWidth = '95vw'
+    hud.style.padding = '18px 22px'
+    hud.style.gap = '20px'
+    hud.style.justifyContent = 'space-around'
+
+    displays.forEach(display => {
+      display.style.fontSize = '18px'
+      display.style.letterSpacing = 'normal'
+    })
+  }
+}
+
+adjustMobileHUD()
 
 // ================================
 // リザルト画面の光エフェクト
@@ -2211,13 +2260,8 @@ for (const side of [-1, 1]) {
 let ballStart = new THREE.Vector3(0, 2, -12)
 let ballEnd = new THREE.Vector3(0, 2, 5)
 let ballProgress = 0
-// 直前の1球のリプレイを保存
-function saveReplay() {
-  if (replayPositions.length > 0) {
-    lastReplayPositions = replayPositions
-    replayPositions = []
-  }
-}
+// リプレイ機能は使用しない
+function saveReplay() {}
 // リプレイ用データ
 let replayPositions = []
 let lastReplayPositions = []
@@ -2538,11 +2582,24 @@ renderer.domElement.addEventListener('pointermove', (event) => {
 })
 
 // 画面サイズ変更
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight
+function resizeGame() {
+  const width = window.innerWidth
+  const height = window.innerHeight
+
+  camera.aspect = width / height
   camera.updateProjectionMatrix()
-  renderer.setSize(window.innerWidth, window.innerHeight)
-})
+
+  renderer.setSize(width, height)
+
+  adjustMobileHUD()
+}
+
+window.addEventListener('resize', resizeGame)
+
+// スマホのアドレスバー表示・非表示にも対応
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', resizeGame)
+}
 
 
 
@@ -2698,17 +2755,6 @@ if (risingAmount > 0) {
 }
 
 
-// 変化球の変化を反映した最終位置を記録
-if (!isReplaying && ball.visible) {
-  const mittWorldPosition = new THREE.Vector3()
-  mitt.getWorldPosition(mittWorldPosition)
-
-  replayPositions.push({
-    ball: ball.position.clone(),
-    mitt: mittWorldPosition.clone(),
-    mittRotation: mitt.rotation.clone()
-  })
-}
 
 
 // ボールの後ろに残像を表示
@@ -3227,3 +3273,19 @@ if (player.player_id === playerId) {
     rankingList.appendChild(row)
   })
 }
+
+// ================================
+// リプレイ機能を無効化
+// ================================
+
+replayButton.remove()
+resultReplayButton.remove()
+backToGameButton.remove()
+
+replayButton.style.display = 'none'
+resultReplayButton.style.display = 'none'
+backToGameButton.style.display = 'none'
+
+isReplaying = false
+replayPositions = []
+lastReplayPositions = []
