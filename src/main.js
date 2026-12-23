@@ -1052,7 +1052,7 @@ function showStageAnnouncement(onComplete) {
   stageNumber.textContent = 'STAGE ' + level
 
   stagePitch.textContent =
-    pitchNames[Math.min(level - 1, 3)]
+    pitchNames[Math.min(level - 1, pitchNames.length - 1)]
 
   const range = speedRanges[level - 1]
 
@@ -2285,11 +2285,10 @@ twoSeamAmount = 0
 sinkerAmount = 0
 risingAmount = 0
 
-
 // ================================
 // 球種テストモード
 // ================================
-const pitchTestMode = true
+const pitchTestMode = false
 
 // 解禁済みの球種をリストに追加
 const availablePitches = ['STRAIGHT']
