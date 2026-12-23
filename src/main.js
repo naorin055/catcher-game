@@ -2610,6 +2610,21 @@ const gameClock = new THREE.Clock()
 // アニメーション
 function animate() {
   const delta = gameClock.getDelta()
+  // FPS確認用
+window.fpsCounter ??= {
+  frames: 0,
+  lastTime: performance.now()
+}
+
+window.fpsCounter.frames++
+
+const now = performance.now()
+
+if (now - window.fpsCounter.lastTime >= 1000) {
+  console.log('FPS:', window.fpsCounter.frames)
+  window.fpsCounter.frames = 0
+  window.fpsCounter.lastTime = now
+}
   requestAnimationFrame(animate)
 
   
