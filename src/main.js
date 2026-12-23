@@ -2465,7 +2465,7 @@ if (curveAmount !== 0) {
 }
 
 // 実際の投球速度
-ballSpeed = 0.008 + (speed - 120) * 0.00015
+ballSpeed = 0.012 + (speed - 120) * 0.00015
 
 
 speedDisplay.innerHTML =
@@ -2691,7 +2691,7 @@ if (isReplaying) {
   // 次の投球を待っていないときだけボールを動かす
   if (gameStarted && !waitingForNext && !gameOver && !isReplaying) {
     // ボールを進める
-   ballProgress += ballSpeed
+   ballProgress += ballSpeed * delta * 60
 
     const t = Math.min(ballProgress, 1)
 
