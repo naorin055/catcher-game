@@ -483,7 +483,7 @@ const replayCamera = new THREE.PerspectiveCamera(
 
 // ピッチャー側からキャッチャーを見る
 if (isMobile) {
-  camera.position.set(0, 1.5, 15)
+  camera.position.set(0, 1.5, 10)
   camera.lookAt(0, 2.3, -13)
 } else {
   camera.position.set(0, 1.5, 7.5)
@@ -500,6 +500,68 @@ const originalCameraPosition = camera.position.clone()
 const originalCameraQuaternion = camera.quaternion.clone()
 
 const isMobile = window.matchMedia('(pointer: coarse)').matches
+
+// ================================
+// スマホ縦向き時の回転案内
+// ================================
+
+const rotateScreen = document.createElement('div')
+
+rotateScreen.style.position = 'fixed'
+rotateScreen.style.top = '0'
+rotateScreen.style.left = '0'
+rotateScreen.style.width = '100%'
+rotateScreen.style.height = '100%'
+rotateScreen.style.background = '#061326'
+rotateScreen.style.color = 'white'
+rotateScreen.style.display = 'none'
+rotateScreen.style.flexDirection = 'column'
+rotateScreen.style.justifyContent = 'center'
+rotateScreen.style.alignItems = 'center'
+rotateScreen.style.zIndex = '999999'
+rotateScreen.style.fontFamily = 'sans-serif'
+rotateScreen.style.textAlign = 'center'
+rotateScreen.style.padding = '20px'
+rotateScreen.style.boxSizing = 'border-box'
+
+const rotateIcon = document.createElement('div')
+rotateIcon.textContent = '📱'
+rotateIcon.style.fontSize = '75px'
+rotateIcon.style.transform = 'rotate(90deg)'
+rotateIcon.style.marginBottom = '35px'
+
+const rotateTitle = document.createElement('div')
+rotateTitle.textContent = 'PLEASE ROTATE YOUR PHONE'
+rotateTitle.style.fontSize = '23px'
+rotateTitle.style.fontWeight = 'bold'
+rotateTitle.style.marginBottom = '15px'
+
+const rotateMessage = document.createElement('div')
+rotateMessage.textContent = 'このゲームは横向き専用です'
+rotateMessage.style.fontSize = '16px'
+rotateMessage.style.color = '#9ecfff'
+
+rotateScreen.appendChild(rotateIcon)
+rotateScreen.appendChild(rotateTitle)
+rotateScreen.appendChild(rotateMessage)
+
+document.body.appendChild(rotateScreen)
+
+// 画面の向きを確認
+function checkOrientation() {
+  const isPortrait = window.innerHeight > window.innerWidth
+
+  if (isMobile && isPortrait) {
+    rotateScreen.style.display = 'flex'
+  } else {
+    rotateScreen.style.display = 'none'
+  }
+}
+
+checkOrientation()
+
+window.addEventListener('resize', checkOrientation)
+window.addEventListener('orientationchange', checkOrientation)
 
 const renderer = new THREE.WebGLRenderer({
   antialias: !isMobile,
@@ -915,6 +977,11 @@ document.body.appendChild(pitchGuideScreen)
 
 
 startButton.addEventListener('click', () => {
+
+  // スマホで全画面表示を試す
+if (isMobile && document.documentElement.requestFullscreen) {
+  document.documentElement.requestFullscreen().catch(() => {})
+}
 
   // すでにゲーム開始済みなら無視
   if (gameStarted || gameOver) return
