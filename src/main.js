@@ -2603,9 +2603,7 @@ if (window.visualViewport) {
 
 
 
-// アニメーション
-function animate() {
-  // フレームレートに左右されない時間計測
+// フレームレートに左右されない時間計測
 const gameClock = new THREE.Clock()
 
 // アニメーション
