@@ -2299,6 +2299,11 @@ let pitchPending = false
 // ボールの残像
 const trailGeometry = new THREE.BufferGeometry()
 
+trailGeometry.setAttribute(
+  'position',
+  new THREE.Float32BufferAttribute(new Float32Array(6), 3)
+)
+
 
 const trailMaterial = new THREE.LineBasicMaterial({
   color: 0xffffff,
@@ -2775,7 +2780,7 @@ const trailProgress = Math.min(
   Math.max(0, ballProgress - 0.25)
 )
 
-const trailEnd = new THREE.Vector3().lerpVectors(
+trailEndPosition.lerpVectors(
   ballStart,
   ballEnd,
   trailProgress
@@ -2838,15 +2843,22 @@ trailEnd.y +=
 const trailRiseProgress =
   Math.max(0, (trailProgress - 0.30) / 0.70)
 
-trailEnd.y +=
+trailEndPosition.y +=
   risingAmount * 1.15 *
   trailRiseProgress * trailRiseProgress
 
 
-trailGeometry.setFromPoints([
-  ball.position,
-  trailEnd
-])
+const positions = trailGeometry.attributes.position.array
+
+positions[0] = ball.position.x
+positions[1] = ball.position.y
+positions[2] = ball.position.z
+
+positions[3] = trailEndPosition.x
+positions[4] = trailEndPosition.y
+positions[5] = trailEndPosition.z
+
+trailGeometry.attributes.position.needsUpdate = true
 
 ballTrail.visible =
   ballProgress > 0.02 &&
@@ -2855,17 +2867,23 @@ ballTrail.visible =
   !gameOver
 
 
-    // ボールとミットの位置を比較
-    const ballScreen = ball.position.clone().project(camera)
+    // ボールとミットの位置を比較（計算用オブジェクトを再利用）
+const ballScreen = ballScreenPosition
+  .copy(ball.position)
+  .project(camera)
 
-    const mittWorld = new THREE.Vector3()
-    mitt.getWorldPosition(mittWorld)
-    const mittScreen = mittWorld.clone().project(camera)
+mitt.getWorldPosition(mittWorldPosition)
 
-    const screenDistance = Math.hypot(
-      ballScreen.x - mittScreen.x,
-      ballScreen.y - mittScreen.y
-    )
+
+
+const mittScreen = mittScreenPosition
+  .copy(mittWorldPosition)
+  .project(camera)
+
+const screenDistance = Math.hypot(
+  ballScreen.x - mittScreen.x,
+  ballScreen.y - mittScreen.y
+)
 
     // キャッチ判定
     if (
