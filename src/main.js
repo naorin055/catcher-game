@@ -483,7 +483,7 @@ const replayCamera = new THREE.PerspectiveCamera(
 
 // ピッチャー側からキャッチャーを見る
 if (isMobile) {
-  camera.position.set(0, 1.5, 10)
+  camera.position.set(0, 1.5, 15)
   camera.lookAt(0, 2.3, -13)
 } else {
   camera.position.set(0, 1.5, 7.5)
