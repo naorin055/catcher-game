@@ -2673,6 +2673,19 @@ function resizeGame() {
 
 window.addEventListener('resize', resizeGame)
 
+function resizeGame() {
+  const width = window.innerWidth
+  const height = window.innerHeight
+
+  camera.aspect = width / height
+  camera.updateProjectionMatrix()
+
+  renderer.setSize(width, height)
+}
+
+window.addEventListener('resize', resizeGame)
+window.addEventListener('orientationchange', resizeGame)
+
 // スマホのアドレスバー表示・非表示にも対応
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', resizeGame)

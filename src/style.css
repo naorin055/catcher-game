@@ -53,3 +53,25 @@ canvas {
     height: 100%;
   }
 }
+
+/* スマホの表示領域に合わせる */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Three.jsの画面 */
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
