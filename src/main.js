@@ -572,7 +572,7 @@ renderer.setSize(window.innerWidth, window.innerHeight)
 
 renderer.setPixelRatio(
   isMobile
-    ? Math.min(window.devicePixelRatio, 1)
+    ? Math.min(window.devicePixelRatio, 1.5)
     : Math.min(window.devicePixelRatio, 2)
 )
 
