@@ -611,6 +611,8 @@ document.body.appendChild(catchRankDisplay)
 // タイトル画面
 // ================================
 
+document.body.classList.add('title-screen')
+
 const titleScreen = document.createElement('div')
 
 titleScreen.style.position = 'absolute'
@@ -970,6 +972,9 @@ pitchGuideButton.addEventListener('click', () => {
 guideBackButton.addEventListener('click', () => {
   pitchGuideScreen.style.display = 'none'
   titleScreen.style.display = 'flex'
+
+  document.body.classList.remove('playing-game')
+  document.body.classList.add('title-screen')
 })
 
 document.body.appendChild(pitchGuideScreen)
@@ -1005,6 +1010,8 @@ catchMessage.style.display = 'none'
 comboMessage.style.display = 'none'
 
   titleScreen.style.display = 'none'
+  document.body.classList.remove('title-screen')
+document.body.classList.add('playing-game')
 
   showStageAnnouncement(() => {
 
