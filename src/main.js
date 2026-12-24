@@ -833,9 +833,9 @@ const guideStages = [
   { level: 3, pitches: 'STRAIGHT / CURVEBALL / FORKBALL', speed: '130 - 150 km/h' },
   { level: 4, pitches: 'ALL PITCHES (SLIDER ADDED)', speed: '135 - 155 km/h' },
   { level: 5, pitches: 'ALL PITCHES (SHOOT ADDED)', speed: '140 - 160 km/h' },
-  { level: 6, pitches: 'ALL PITCHES', speed: '145 - 165 km/h' },
-  { level: 7, pitches: 'ALL PITCHES', speed: '150 - 170 km/h' },
-  { level: 8, pitches: 'ALL PITCHES', speed: '155 - 180 km/h' },
+  { level: 6, pitches: 'ALL PITCHES (TWO-SEAM ADDED)', speed: '145 - 165 km/h' },
+  { level: 7, pitches: 'ALL PITCHES (SINKER ADDED)', speed: '150 - 170 km/h' },
+  { level: 8, pitches: 'ALL PITCHES (RISING FASTBALL ADDED)', speed: '155 - 180 km/h' },
   { level: 9, pitches: 'ALL PITCHES', speed: '160 - 190 km/h' },
   { level: 10, pitches: 'ALL PITCHES', speed: '170 - 200 km/h' }
 ]
@@ -1043,9 +1043,9 @@ function showStageAnnouncement(onComplete) {
   'FORKBALL ADDED!',
   'SLIDER ADDED!',
   'SHOOT ADDED!',
-  'ALL PITCHES!',
-  'ALL PITCHES!',
-  'ALL PITCHES!',
+  'TWO-SEAM ADDED!',
+  'SINKER ADDED!',
+  'RISING FASTBALL ADDED!',
   'ALL PITCHES!',
   'ALL PITCHES!'
 ]
@@ -2631,14 +2631,16 @@ function animate() {
   }
 
 
-  current.lerp(target, 0.09)
+  current.lerp(target, isMobile ? 0.22 : 0.09)
 
   // カーソルに合わせてミットを移動
 aim.position.x = current.x * 1.5
 aim.position.y = current.y * 1.5
 
-mitt.position.x += (current.x * 1.5 - mitt.position.x) * 0.12
-mitt.position.y += (current.y * 1.5 - mitt.position.y) * 0.12
+const mittFollow = isMobile ? 0.25 : 0.12
+
+mitt.position.x += (current.x * 1.5 - mitt.position.x) * mittFollow
+mitt.position.y += (current.y * 1.5 - mitt.position.y) * mittFollow
 
   // ミットの上下移動に合わせて傾ける
   const mittTilt = THREE.MathUtils.clamp(
