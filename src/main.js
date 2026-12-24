@@ -2604,6 +2604,12 @@ if (window.visualViewport) {
 
 
 // フレームレートに左右されない時間計測
+
+// 毎フレーム使う計算用オブジェクト（使い回す）
+const ballScreenPosition = new THREE.Vector3()
+const mittWorldPosition = new THREE.Vector3()
+const mittScreenPosition = new THREE.Vector3()
+const trailEndPosition = new THREE.Vector3()
 const gameClock = new THREE.Clock()
 
 // アニメーション
