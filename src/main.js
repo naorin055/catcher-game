@@ -2638,17 +2638,23 @@ aim.position.set(0, 0.15, -2)
 const target = new THREE.Vector2(0.5, -0.3)
 const current = new THREE.Vector2(0.5, -0.3)
 
+// ゲーム中だけミットを動かす
 function moveAim(x, y) {
+  if (!gameStarted || gameOver) return
+
   target.x = (x / window.innerWidth) * 2 - 1
   target.y = -(y / window.innerHeight) * 2 + 1
 }
 
+// マウス操作
 window.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'touch') return
   moveAim(event.clientX, event.clientY)
 })
 
 // タッチ操作
 renderer.domElement.addEventListener('pointerdown', (event) => {
+  if (!gameStarted || gameOver) return
   moveAim(event.clientX, event.clientY)
 })
 

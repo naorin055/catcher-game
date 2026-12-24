@@ -75,3 +75,27 @@ canvas {
   height: 100%;
   touch-action: none;
 }
+
+/* タイトル画面ではスワイプを許可 */
+body.title-screen {
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+/* ゲーム中は画面操作を固定 */
+body.playing-game {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* タイトル画面 */
+body.title-screen {
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+/* ゲーム中 */
+body.playing-game {
+  overflow: hidden;
+  touch-action: none;
+}
