@@ -640,7 +640,6 @@ title.style.color = '#ffffff'
 title.style.textShadow = '0 0 15px #1687e8, 3px 3px 8px black'
 
 const subtitle = document.createElement('div')
-subtitle.textContent = 'ピッチャーは悪くない。'
 subtitle.style.fontSize = '18px'
 subtitle.style.marginTop = '15px'
 
