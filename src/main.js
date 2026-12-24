@@ -2787,22 +2787,22 @@ trailEndPosition.lerpVectors(
 )
 
 // カーブの左右変化
-trailEnd.x +=
+trailEndPosition.x +=
   Math.sin(trailProgress * Math.PI) * curveAmount
 
 // スライダーの横変化
-trailEnd.x +=
+trailEndPosition.x +=
   Math.sin(trailProgress * Math.PI) * sliderAmount
 
 // シュートの終盤の横変化
 const trailShootProgress =
   Math.max(0, (trailProgress - 0.55) / 0.45)
 
-trailEnd.x +=
+trailEndPosition.x +=
   shootAmount * trailShootProgress * trailShootProgress
 
 // カーブの下方向への変化
-trailEnd.y -=
+trailEndPosition.y -=
   curveDropAmount * trailProgress * trailProgress
 
 // フォークの落下
@@ -2810,7 +2810,7 @@ if (forkAmount > 0) {
   const trailForkProgress =
     Math.max(0, (trailProgress - 0.65) / 0.35)
 
-  trailEnd.y -=
+  trailEndPosition.y -=
     forkAmount * trailForkProgress * trailForkProgress
 }
 
@@ -2818,7 +2818,7 @@ if (forkAmount > 0) {
 const trailTwoSeamProgress =
   Math.max(0, (trailProgress - 0.65) / 0.35)
 
-trailEnd.x +=
+trailEndPosition.x +=
   twoSeamAmount * 0.16 *
   trailTwoSeamProgress * trailTwoSeamProgress
 
@@ -2826,15 +2826,15 @@ trailEnd.x +=
 const trailSinkProgress =
   Math.max(0, (trailProgress - 0.30) / 0.70)
 
-trailEnd.y -=
+trailEndPosition.y -=
   sinkerAmount * 0.85 *
   trailSinkProgress * trailSinkProgress
 
-trailEnd.x +=
+trailEndPosition.x +=
   sinkerAmount * 0.55 *
   trailSinkProgress * trailSinkProgress
 
-trailEnd.y +=
+trailEndPosition.y +=
   sinkerAmount * 0.10 *
   Math.sin(trailSinkProgress * Math.PI * 2) *
   trailSinkProgress
