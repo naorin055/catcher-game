@@ -584,6 +584,16 @@ renderer.domElement.style.webkitUserSelect = 'none'
 renderer.domElement.style.userSelect = 'none'
 renderer.domElement.style.webkitTouchCallout = 'none'
 
+// iPhone Safariの長押しメニュー・拡大表示を抑制
+renderer.domElement.addEventListener('contextmenu', (event) => {
+  event.preventDefault()
+})
+
+renderer.domElement.style.webkitUserSelect = 'none'
+renderer.domElement.style.userSelect = 'none'
+renderer.domElement.style.webkitTouchCallout = 'none'
+renderer.domElement.style.touchAction = 'none'
+
 document.querySelector('#app').appendChild(renderer.domElement)
 
 // スコア表示
