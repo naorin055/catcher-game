@@ -1198,7 +1198,7 @@ document.body.appendChild(comboDisplay)
 const catchMessage = document.createElement('div')
 
 catchMessage.style.position = 'absolute'
-catchMessage.style.top = '40%'
+catchMessage.style.top = '48%'
 catchMessage.style.left = '50%'
 catchMessage.style.transform = 'translate(-50%, -50%)'
 catchMessage.style.fontSize = '48px'
@@ -1212,20 +1212,21 @@ catchMessage.style.whiteSpace = 'nowrap'
 document.body.appendChild(catchMessage)
 
 
- // コンボ演出
+// コンボ演出
 const comboMessage = document.createElement('div')
 
-comboMessage.style.position = 'absolute'
-comboMessage.style.top = '25%'
+comboMessage.style.position = 'fixed'
+comboMessage.style.top = '23%'
 comboMessage.style.left = '50%'
 comboMessage.style.transform = 'translate(-50%, -50%)'
 comboMessage.style.color = '#00ffff'
-comboMessage.style.fontSize = '52px'
+comboMessage.style.fontSize = 'clamp(22px, 4vw, 42px)'
 comboMessage.style.fontWeight = 'bold'
-comboMessage.style.textShadow = '3px 3px 6px black'
+comboMessage.style.textShadow = '0 0 15px #0088ff, 2px 2px 5px black'
 comboMessage.style.display = 'none'
 comboMessage.style.zIndex = '20'
 comboMessage.style.whiteSpace = 'nowrap'
+comboMessage.style.pointerEvents = 'none'
 
 document.body.appendChild(comboMessage)
 
@@ -2822,23 +2823,37 @@ function animate() {
   requestAnimationFrame(animate)
 
   
-  // ピッチャーの投球モーション
-  if (
-    gameStarted &&
-    !waitingForNext &&
-    !gameOver &&
-    pitchAnimationTime < 1
-  ) {
-    pitchAnimationTime += 0.0125
+ // ================================
+// ピッチャーの投球モーション
+// ================================
 
-    const t = Math.min(pitchAnimationTime, 1)
+if (
+  gameStarted &&
+  !waitingForNext &&
+  !gameOver &&
+  pitchAnimationTime < 1
+) {
+  pitchAnimationTime += 0.0125
 
-    pitchingArm.rotation.x =
-      -1.8 * Math.sin(t * Math.PI)
+  const t = Math.min(pitchAnimationTime, 1)
 
-  } else if (waitingForNext || gameOver || !gameStarted) {
-    pitchingArm.rotation.x = 0
-  }
+  // 投球の前半・後半
+  const swing = Math.sin(t * Math.PI)
+
+  // 腕の振り
+  pitchingArm.rotation.x = -1.8 * swing
+
+  // 腕を少し外側に開く
+  pitchingArm.rotation.z = 0.25 * swing
+
+  // 腕のひねり
+  pitchingArm.rotation.y = 0.12 * swing
+
+} else if (waitingForNext || gameOver || !gameStarted) {
+  pitchingArm.rotation.x = 0
+  pitchingArm.rotation.y = 0
+  pitchingArm.rotation.z = 0
+}
 
 
   current.lerp(target, isMobile ? 0.22 : 0.09)
