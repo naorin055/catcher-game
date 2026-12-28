@@ -580,6 +580,10 @@ renderer.shadowMap.enabled = !isMobile
 
 renderer.domElement.style.touchAction = 'none'
 
+renderer.domElement.style.webkitUserSelect = 'none'
+renderer.domElement.style.userSelect = 'none'
+renderer.domElement.style.webkitTouchCallout = 'none'
+
 document.querySelector('#app').appendChild(renderer.domElement)
 
 // スコア表示
