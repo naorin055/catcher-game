@@ -2172,7 +2172,6 @@ resultSound.currentTime = 0
   catchMessage.style.display = 'none'
   comboMessage.style.display = 'none'
   gameOverScreen.style.display = 'none'
-  nextPitchButton.style.display = 'block'
   rankDisplay.textContent = ''
 
   flash.style.opacity = '0'
