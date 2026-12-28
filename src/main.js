@@ -1911,14 +1911,56 @@ lastReplayPositions = []
   pitchingArm.rotation.x = 0
 })
 
+// ================================
+// ランキングボタンのデザイン
+// ================================
+
+function styleRankingButton(button, isTitle = false) {
+  button.style.padding = isTitle
+    ? '13px 32px'
+    : '13px 38px'
+
+  button.style.fontSize = isTitle ? '17px' : '18px'
+  button.style.fontWeight = '900'
+  button.style.letterSpacing = '2px'
+  button.style.color = '#ffffff'
+
+  button.style.background =
+    'linear-gradient(135deg, #174d83, #087bd1, #0752a0)'
+
+  button.style.border = '2px solid #75d5ff'
+  button.style.borderRadius = '12px'
+  button.style.cursor = 'pointer'
+
+  button.style.marginTop = '15px'
+
+  button.style.boxShadow =
+    '0 0 18px rgba(22,135,232,0.45), inset 0 1px 0 rgba(255,255,255,0.25)'
+
+  button.style.textShadow = '1px 2px 3px rgba(0,0,0,0.5)'
+  button.style.transition = 'transform 0.2s, box-shadow 0.2s'
+}
+
+function addRankingButtonEffects(button) {
+  button.addEventListener('pointerenter', () => {
+    button.style.transform = 'scale(1.05)'
+    button.style.boxShadow =
+      '0 0 28px rgba(50,180,255,0.8)'
+  })
+
+  button.addEventListener('pointerleave', () => {
+    button.style.transform = 'scale(1)'
+    button.style.boxShadow =
+      '0 0 18px rgba(22,135,232,0.45), inset 0 1px 0 rgba(255,255,255,0.25)'
+  })
+}
+
 // タイトル画面のランキングボタン
 const titleRankingButton = document.createElement('button')
 
 titleRankingButton.textContent = 'GLOBAL RANKING'
-titleRankingButton.style.padding = '14px 30px'
-titleRankingButton.style.fontSize = '20px'
-titleRankingButton.style.marginTop = '15px'
-titleRankingButton.style.cursor = 'pointer'
+styleRankingButton(titleRankingButton, true)
+addRankingButtonEffects(titleRankingButton)
 
 titleRankingButton.addEventListener('click', openLeaderboard)
 
@@ -1929,15 +1971,80 @@ titleScreen.appendChild(titleRankingButton)
 const resultRankingButton = document.createElement('button')
 
 resultRankingButton.textContent = 'VIEW RANKING'
-resultRankingButton.style.padding = '12px 30px'
-resultRankingButton.style.fontSize = '18px'
-resultRankingButton.style.marginTop = '15px'
-resultRankingButton.style.cursor = 'pointer'
+styleRankingButton(resultRankingButton)
+addRankingButtonEffects(resultRankingButton)
 
 resultRankingButton.addEventListener('click', openLeaderboard)
 
 gameOverScreen.appendChild(resultRankingButton)
 gameOverScreen.appendChild(backToTitleButton)
+
+
+// ================================
+// スマホ向けプレイ案内
+// ================================
+
+const mobileTip = document.createElement('div')
+
+mobileTip.style.position = 'absolute'
+mobileTip.style.right = '3%'
+mobileTip.style.top = '50%'
+mobileTip.style.transform = 'translateY(-50%)'
+mobileTip.style.width = 'clamp(155px, 19vw, 220px)'
+mobileTip.style.padding = '18px 14px'
+mobileTip.style.boxSizing = 'border-box'
+
+mobileTip.style.background =
+  'linear-gradient(145deg, rgba(12,40,70,0.95), rgba(3,15,32,0.96))'
+
+mobileTip.style.border = '1px solid #55caff'
+mobileTip.style.borderRadius = '14px'
+
+mobileTip.style.boxShadow =
+  '0 0 22px rgba(40,160,255,0.25)'
+
+mobileTip.style.color = 'white'
+mobileTip.style.textAlign = 'center'
+mobileTip.style.fontFamily = 'sans-serif'
+mobileTip.style.zIndex = '1100'
+
+const mobileTipTitle = document.createElement('div')
+mobileTipTitle.textContent = 'MOBILE TIP'
+mobileTipTitle.style.fontSize = '15px'
+mobileTipTitle.style.fontWeight = '900'
+mobileTipTitle.style.letterSpacing = '2px'
+mobileTipTitle.style.color = '#65d5ff'
+mobileTipTitle.style.marginBottom = '12px'
+
+const mobileTipText = document.createElement('div')
+mobileTipText.textContent =
+  'iPhoneユーザーへ\n\n横向きで遊ぶときは、Safariの「横向き時にタブを非表示」設定がおすすめ！'
+
+mobileTipText.style.fontSize = '12px'
+mobileTipText.style.lineHeight = '1.8'
+mobileTipText.style.whiteSpace = 'pre-line'
+
+const mobileTipNote = document.createElement('div')
+mobileTipNote.textContent = 'ENJOY THE GAME!'
+mobileTipNote.style.fontSize = '10px'
+mobileTipNote.style.fontWeight = 'bold'
+mobileTipNote.style.color = '#ffd166'
+mobileTipNote.style.marginTop = '12px'
+
+mobileTip.appendChild(mobileTipTitle)
+mobileTip.appendChild(mobileTipText)
+mobileTip.appendChild(mobileTipNote)
+
+titleScreen.appendChild(mobileTip)
+
+// PCでは案内を表示しない
+function adjustMobileTip() {
+  mobileTip.style.display =
+    isMobile ? 'block' : 'none'
+}
+
+adjustMobileTip()
+window.addEventListener('resize', adjustMobileTip)
 
 
 // リトライ処理
