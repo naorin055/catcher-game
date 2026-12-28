@@ -1394,7 +1394,6 @@ gameOverScreen.style.overflowY = 'auto'
 gameOverScreen.style.gap = '12px'
 gameOverScreen.style.backdropFilter = 'blur(8px)'
 gameOverScreen.style.display = 'none'
-nextPitchButton.style.display = 'block'
 resultGlow.style.opacity = '0'
 resultGlow.style.transform =
   'translate(-50%, -50%) scale(0)'
@@ -2173,6 +2172,7 @@ resultSound.currentTime = 0
   catchMessage.style.display = 'none'
   comboMessage.style.display = 'none'
   gameOverScreen.style.display = 'none'
+  nextPitchButton.style.display = 'block'
   rankDisplay.textContent = ''
 
   flash.style.opacity = '0'
