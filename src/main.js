@@ -1313,17 +1313,18 @@ document.body.appendChild(hud)
 // ================================
 
 function adjustMobileHUD() {
-  if (window.innerWidth <= 600) {
+  if (isMobile) {
+    // スマホは横向きでも必ずスマホ用レイアウト
     hud.style.top = 'max(8px, env(safe-area-inset-top))'
     hud.style.width = 'calc(100% - 12px)'
     hud.style.maxWidth = 'none'
-    hud.style.padding = '10px 6px'
-    hud.style.gap = '6px'
+    hud.style.padding = '8px 5px'
+    hud.style.gap = '3px'
     hud.style.justifyContent = 'space-between'
 
     displays.forEach(display => {
-      display.style.fontSize = 'clamp(10px, 2.8vw, 14px)'
-      display.style.letterSpacing = '-0.5px'
+      display.style.fontSize = 'clamp(9px, 2.2vw, 14px)'
+      display.style.letterSpacing = '-0.6px'
     })
   } else {
     hud.style.top = '15px'
@@ -2584,43 +2585,44 @@ replayPositions = []
 
 
 // クリック・タップで次の投球
-window.addEventListener('pointerdown', () => {
+renderer.domElement.addEventListener('pointerdown', (event) => {
+
+  // ブラウザ側のタッチ操作を抑制
+  if (event.pointerType === 'touch') {
+    event.preventDefault()
+  }
 
   // 投球できない状態なら無視
-if (
-  !gameStarted ||
-  gameOver ||
-  stageAnnouncing ||
-  !waitingForNext ||
-  pitchPending
-) return
+  if (
+    !gameStarted ||
+    gameOver ||
+    stageAnnouncing ||
+    !waitingForNext ||
+    pitchPending
+  ) return
+
   // 投球予約を確定
   pitchPending = true
   waitingForNext = false
 
-  // 次の投球に進むのでリプレイボタンを隠す
-replayButton.style.display = 'none'
-backToGameButton.style.display = 'none'
-
+  replayButton.style.display = 'none'
+  backToGameButton.style.display = 'none'
 
   catchMessage.style.display = 'none'
   comboMessage.style.display = 'none'
 
   setTimeout(() => {
 
-    // ゲーム終了・ステージ予告中なら中止
     if (gameOver || stageAnnouncing) {
       pitchPending = false
       return
     }
 
-    // 投球状態をリセット
     ball.visible = false
     ballTrail.visible = false
     ballProgress = 0
     caught = false
 
-    // 投球開始
     throwBall()
 
     ball.visible = true
