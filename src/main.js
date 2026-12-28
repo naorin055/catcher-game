@@ -1394,6 +1394,7 @@ gameOverScreen.style.overflowY = 'auto'
 gameOverScreen.style.gap = '12px'
 gameOverScreen.style.backdropFilter = 'blur(8px)'
 gameOverScreen.style.display = 'none'
+nextPitchButton.style.display = 'block'
 resultGlow.style.opacity = '0'
 resultGlow.style.transform =
   'translate(-50%, -50%) scale(0)'
