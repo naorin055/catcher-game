@@ -1724,9 +1724,18 @@ console.log('CAMERA ROTATION:', camera.rotation)
 
   // リプレイ状態を終了
   isReplaying = false
-  replayIndex = 0
-  ball.visible = false
-  ballTrail.visible = false
+replayIndex = 0
+
+// ボールの状態を完全にリセット
+ball.visible = false
+ballTrail.visible = false
+ballProgress = 0
+ballSpeed = 0
+caught = false
+
+// 投手のアニメーションも初期化
+pitchAnimationTime = 1
+pitchingArm.rotation.set(0, 0, 0)
 
  // カメラを保存しておいた通常位置に戻す
 camera.position.copy(originalCameraPosition)
@@ -2695,23 +2704,21 @@ replayPositions = []
 // クリック・タップで次の投球
 renderer.domElement.addEventListener('pointerdown', (event) => {
 
-  // ブラウザ側のタッチ操作を抑制
   if (event.pointerType === 'touch') {
     event.preventDefault()
   }
 
-  // 投球できない状態なら無視
   if (
     !gameStarted ||
     gameOver ||
     stageAnnouncing ||
     !waitingForNext ||
-    pitchPending
+    pitchPending ||
+    isReplaying
   ) return
 
-  // 投球予約を確定
+  // 投球予約
   pitchPending = true
-  waitingForNext = false
 
   replayButton.style.display = 'none'
   backToGameButton.style.display = 'none'
@@ -2719,26 +2726,32 @@ renderer.domElement.addEventListener('pointerdown', (event) => {
   catchMessage.style.display = 'none'
   comboMessage.style.display = 'none'
 
+  // 2秒間は投球待ち状態を維持
   setTimeout(() => {
 
-    if (gameOver || stageAnnouncing) {
+    if (gameOver || stageAnnouncing || isReplaying) {
       pitchPending = false
       return
     }
 
+    // 古いボールの状態をリセット
     ball.visible = false
     ballTrail.visible = false
     ballProgress = 0
+    ballSpeed = 0
     caught = false
 
+    // 新しいボールを投げる
     throwBall()
 
     ball.visible = true
+
+    // 投球開始
+    waitingForNext = false
     pitchPending = false
 
-    }, 2000)
+  }, 2000)
 })
-
 
 
 const aim = new THREE.Group()
