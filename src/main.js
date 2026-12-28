@@ -1677,6 +1677,76 @@ replayButton.style.display = 'none'
 
 document.body.appendChild(replayButton)
 
+// 次の投球ボタン
+const nextPitchButton = document.createElement('button')
+
+nextPitchButton.textContent = 'NEXT PITCH ▶'
+nextPitchButton.style.position = 'fixed'
+nextPitchButton.style.left = '50%'
+nextPitchButton.style.bottom = '35px'
+nextPitchButton.style.transform = 'translateX(-50%)'
+nextPitchButton.style.padding = '15px 38px'
+nextPitchButton.style.fontSize = '20px'
+nextPitchButton.style.fontWeight = '900'
+nextPitchButton.style.color = 'white'
+nextPitchButton.style.background = 'linear-gradient(135deg, #1687e8, #0752b5)'
+nextPitchButton.style.border = '2px solid white'
+nextPitchButton.style.borderRadius = '12px'
+nextPitchButton.style.boxShadow = '0 0 20px rgba(22,135,232,0.7)'
+nextPitchButton.style.zIndex = '9999'
+nextPitchButton.style.display = 'none'
+
+document.body.appendChild(nextPitchButton)
+
+// ボタンからゲーム画面への操作伝播を防ぐ
+nextPitchButton.addEventListener('pointerdown', (event) => {
+  event.preventDefault()
+  event.stopPropagation()
+})
+
+// 次の投球
+nextPitchButton.addEventListener('click', () => {
+
+  if (
+    !gameStarted ||
+    gameOver ||
+    stageAnnouncing ||
+    !waitingForNext ||
+    pitchPending ||
+    isReplaying
+  ) return
+
+  pitchPending = true
+  nextPitchButton.style.display = 'none'
+
+  replayButton.style.display = 'none'
+  backToGameButton.style.display = 'none'
+
+  catchMessage.style.display = 'none'
+  comboMessage.style.display = 'none'
+
+  // 2秒後に投球
+  setTimeout(() => {
+
+    if (gameOver || stageAnnouncing || isReplaying) {
+      pitchPending = false
+      return
+    }
+
+    ball.visible = false
+    ballTrail.visible = false
+    ballProgress = 0
+    caught = false
+
+    throwBall()
+
+    ball.visible = true
+    waitingForNext = false
+    pitchPending = false
+
+  }, 2000)
+})
+
 // リプレイボタンのクリックが投球処理に伝わらないようにする
 replayButton.addEventListener('pointerdown', (event) => {
   event.stopPropagation()
@@ -2711,59 +2781,6 @@ replayPositions = []
 
 
 
-// クリック・タップで次の投球
-renderer.domElement.addEventListener('pointerdown', (event) => {
-
-  if (event.pointerType === 'touch') {
-    event.preventDefault()
-  }
-
-  if (
-    !gameStarted ||
-    gameOver ||
-    stageAnnouncing ||
-    !waitingForNext ||
-    pitchPending ||
-    isReplaying
-  ) return
-
-  // 投球予約
-  pitchPending = true
-
-  replayButton.style.display = 'none'
-  backToGameButton.style.display = 'none'
-
-  catchMessage.style.display = 'none'
-  comboMessage.style.display = 'none'
-
-  // 2秒間は投球待ち状態を維持
-  setTimeout(() => {
-
-    if (gameOver || stageAnnouncing || isReplaying) {
-      pitchPending = false
-      return
-    }
-
-    // 古いボールの状態をリセット
-    ball.visible = false
-    ballTrail.visible = false
-    ballProgress = 0
-    ballSpeed = 0
-    caught = false
-
-    // 新しいボールを投げる
-    throwBall()
-
-    ball.visible = true
-
-    // 投球開始
-    waitingForNext = false
-    pitchPending = false
-
-  }, 2000)
-})
-
-
 const aim = new THREE.Group()
 camera.add(aim)
 
@@ -3248,7 +3265,8 @@ comboMessage.style.display = 'none'
 
     // ステージアップ中でなければキャッチ演出を表示
 if (!stageAnnouncing) {
-  catchMessage.textContent = catchRank + '\nTAP TO CONTINUE'
+  catchMessage.textContent = catchRank
+nextPitchButton.style.display = 'block'
   catchMessage.style.whiteSpace = 'pre-line'
   catchMessage.style.textAlign = 'center'
   catchMessage.style.color = '#ffff00'
@@ -3292,6 +3310,7 @@ missSound.play()
 
   if (missCount >= 3) {
     gameOver = true
+    nextPitchButton.style.display = 'none'
 
     resultReplayButton.style.display =
   lastReplayPositions.length > 0 ? 'block' : 'none'
@@ -3380,7 +3399,8 @@ requestAnimationFrame(() => {
   resultGlow.style.opacity = '0'
 })
   } else {
-    catchMessage.textContent = 'MISS!\nTAP TO CONTINUE'
+    catchMessage.textContent = 'MISS!'
+nextPitchButton.style.display = 'block'
     catchMessage.style.whiteSpace = 'pre-line'
     catchMessage.style.textAlign = 'center'
     catchMessage.style.color = '#ff4444'
