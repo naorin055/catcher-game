@@ -99,3 +99,15 @@ body.playing-game {
   overflow: hidden;
   touch-action: none;
 }
+
+/* スマホでの文字選択・拡大表示を抑制 */
+body,
+#app,
+canvas,
+button,
+div {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
