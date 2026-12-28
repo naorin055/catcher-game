@@ -1198,7 +1198,7 @@ document.body.appendChild(comboDisplay)
 const catchMessage = document.createElement('div')
 
 catchMessage.style.position = 'absolute'
-catchMessage.style.top = '48%'
+catchMessage.style.top = '58%'
 catchMessage.style.left = '50%'
 catchMessage.style.transform = 'translate(-50%, -50%)'
 catchMessage.style.fontSize = '48px'
@@ -2736,7 +2736,7 @@ renderer.domElement.addEventListener('pointerdown', (event) => {
     ball.visible = true
     pitchPending = false
 
-  }, 1000)
+    }, 2000)
 })
 
 
