@@ -2139,46 +2139,60 @@ window.addEventListener('resize', adjustMobileTip)
 
 // リトライ処理
 retryButton.addEventListener('click', () => {
-  score = 0
-combo = 0
-missCount = 0
-level = 1
-totalCatches = 0
-stageAnnouncing = false
-stageScreen.style.display = 'none'
 
+  // スコア・ゲーム状態をリセット
+  score = 0
+  combo = 0
+  missCount = 0
+  level = 1
+  totalCatches = 0
+
+  stageAnnouncing = false
+  caught = false
+  gameOver = false
+  gameStarted = true
+  waitingForNext = true
+  pitchPending = false
+
+  // リプレイ状態をリセット
+  isReplaying = false
+  replayFromResult = false
+  replayIndex = 0
+
+  // ボールをリセット
+  ball.visible = false
+  ballTrail.visible = false
+  ballProgress = 0
+  ballSpeed = 0
+
+  // 投手のアニメーションをリセット
+  pitchAnimationTime = 1
+  pitchingArm.rotation.set(0, 0, 0)
+
+  // サウンドを停止
+  resultSound.pause()
+  resultSound.currentTime = 0
+
+  // 表示をリセット
   missDisplay.textContent = 'MISS: 0 / 3'
   scoreDisplay.textContent = 'SCORE: 0'
   comboDisplay.textContent = 'COMBO: 0'
 
-  caught = false
-  gameOver = false
-  resultSound.pause()
-resultSound.currentTime = 0
-  gameStarted = true
-  waitingForNext = true
-
-    ball.visible = false
-  ballTrail.visible = false
-  ballProgress = 0
-  pitchPending = false
-
-  // 投手のアニメーションを初期状態に戻す
-  pitchAnimationTime = 1
-  pitchingArm.rotation.x = 0
-
-  // 画面表示をリセット
   titleScreen.style.display = 'none'
+  stageScreen.style.display = 'none'
   catchMessage.style.display = 'none'
   comboMessage.style.display = 'none'
   gameOverScreen.style.display = 'none'
-  rankDisplay.textContent = ''
 
+  replayButton.style.display = 'none'
+  backToGameButton.style.display = 'none'
+
+  rankDisplay.textContent = ''
   flash.style.opacity = '0'
 
-  // ボールと残像を非表示にする
-  ball.visible = false
-  ballTrail.visible = false
+  // 次の投球ボタンを表示
+  nextPitchButton.style.display = 'block'
+
 })
 
 
