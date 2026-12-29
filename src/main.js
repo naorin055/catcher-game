@@ -695,6 +695,32 @@ pitchGuideButton.style.boxShadow = '0 0 15px rgba(0, 180, 255, 0.4)'
 
 document.body.appendChild(titleScreen)
 
+// OFFICIAL X ボタン
+const officialXButton = document.createElement('a')
+
+officialXButton.textContent = '𝕏  OFFICIAL X'
+officialXButton.href = 'https://x.com/KATZEgame5'
+officialXButton.target = '_blank'
+officialXButton.rel = 'noopener noreferrer'
+
+officialXButton.style.display = 'block'
+officialXButton.style.position = 'fixed'
+officialXButton.style.left = isMobile ? '12px' : '30px'
+officialXButton.style.top = '50%'
+officialXButton.style.transform = 'translateY(-50%)'
+
+officialXButton.style.padding = isMobile ? '10px 12px' : '13px 20px'
+officialXButton.style.fontSize = isMobile ? '13px' : '17px'
+officialXButton.style.fontWeight = 'bold'
+officialXButton.style.color = '#ffffff'
+officialXButton.style.background = '#111111'
+officialXButton.style.border = '2px solid #ffffff'
+officialXButton.style.borderRadius = '10px'
+officialXButton.style.textDecoration = 'none'
+officialXButton.style.cursor = 'pointer'
+officialXButton.style.boxShadow = '0 0 15px rgba(255,255,255,0.2)'
+officialXButton.style.zIndex = '1001'
+
 // =================================
 // TITLE COLLECTION画面
 // =================================
@@ -864,6 +890,7 @@ titleScreen.appendChild(subtitle)
 titleScreen.appendChild(startButton)
 titleScreen.appendChild(pitchGuideButton)
 titleScreen.appendChild(titleCollectionButton)
+titleScreen.appendChild(officialXButton)
 titleScreen.appendChild(instruction)
 
 
